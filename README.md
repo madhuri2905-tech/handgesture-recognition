@@ -1,0 +1,43 @@
+# handgesture-recognition
+- At the start we are importing computer vision and mediapipe libraries.
+- Then in line no.6 and 8 we're able to access the hand detection and draw the landmarks using the functions:-
+  -> solutions.hands: it tracks the hand and fingers of the image displayed on the frame
+  -> solutions.drawing_utils: provides functions which detect the landmarks on the hand
+- then we are using the VedioCapture function in line no.11 to capture the frame and are defining it in the variable - cap, we are capturing from the 1st camera of the system
+- in line no.14 we are defining a variable called count_fingers which has the landmarks stored in it
+- then in line no.16 we are making a list called fingers which has all the five fingers stored in it. Which includes
+  -> thumb finger
+  -> index finger
+  -> middle finger
+  -> ring finger
+  -> pinky finger
+- in line no.18 we are starting a condition which checks the x coordinates on the thumb which says:-
+  - if the tip landmark of the thumb(4) is less than the land mark no. 3 - then it is taken that the finger is open.
+  - if not closed
+- then in line no.22 we are defining a list named tips which has all the tip landmarks of the 5 fingers.
+- then we are writing a condition to check if the finger is opened or closed based on it's y coordinates
+- at last in line no.29 we are returning fingers
+- then we are kind of training the computer to check if the object placed in fron of the camera is a hand or not using certain function:-
+  - max_num_hands: says that maximum no. of hand it's going to detect = 1
+  - min_detection_confidence: it is a basic fuction which has a certain percent of confidence score to detect the hand - here it should be exactly 70%
+    -> if it's less than 70% it will detect everything as a hand
+    -> if it's more than 70% it will only detect a few hands
+  - min_tracking_confidence: it is a basic function which has a certail percent of confidenct score to track the landmarks - it should also be exact 70%
+    -> if it's less than that it wont detect any landmark on the hand
+    -> it it's more than that it will only detect a few landmarks on the hand
+- then in line no.44 we are starting a infinity loop
+- line no.49 tells if the frame is successfully captured:
+  -> ret: it is a boolean which gives True is it's captured and Flase if not and when it False "frame not found" is printed
+  -> frame: stores the captured frmae in it
+  -> the frame isn't captured and after the message is printed the loop breaks
+- line no.55 gets the height, width and color of the hand
+- in line no. 58 we are converting bgr into rgb as mediapipe only works well with rgb form
+- from line no.65 to line no.71 we are simply plotting and drawing the landmarks on the hand.
+- in line no.73 and 74 we're calculating the total no. of landmarks
+- from line no.79 to line no. 99 we are writng multiple condition which has the type of gesture printed
+  -> this is done based on the no. fingers opened and no. of fingers closed.
+- in line no. 101 we are printing the gesture when the computer recognizes it.
+  -> we have given it certain color, size and boaldness of letters.
+- in line no. 105 we are simple displaying the frame with the title for it - "hand gesture recognition"
+- in the lines 107 and 109 we are writng a condition which says if the user press the letter 'q' on the keyboard then the tabs are closed and the loop is breaked
+- then at last we are closing all the windows.
